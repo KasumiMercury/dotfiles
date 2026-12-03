@@ -18,8 +18,8 @@ source <(carapace _carapace)
 
 zstyle ':prompt:pure:prompt:success' color green
 
-export PATH=$PATH:~/.local/bin/
-export PATH=$PATH:~/.nix-profile/bin/
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.nix-profile/bin:$PATH"
 
 eval "$(mise activate zsh)"
 eval "$(direnv hook zsh)"
