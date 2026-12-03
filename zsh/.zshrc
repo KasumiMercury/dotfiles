@@ -20,6 +20,7 @@ zstyle ':prompt:pure:prompt:success' color green
 
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.nix-profile/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
 
 eval "$(mise activate zsh)"
 eval "$(direnv hook zsh)"
