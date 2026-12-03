@@ -23,8 +23,7 @@ jobs:
         id: update
         working-directory: home-manager
         run: |
-          nix flake prefetch .
-          nix run nixpkgs#nix-update -- --flake ${{ matrix.package }}
+          nix run github:Mic92/nix-update/v1.17.0 -- --flake ${{ matrix.package }}
           echo "version=$(nix eval --raw .#${{ matrix.package }}.version)" >> "$GITHUB_OUTPUT"
       - uses: peter-evans/create-pull-request@v8
         with:
