@@ -12,6 +12,9 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    env:
+      # renovate: datasource=github-releases depName=Mic92/nix-update
+      NIX_UPDATE_VERSION: v1.17.0
     strategy:
       fail-fast: false
       matrix:
@@ -23,7 +26,7 @@ jobs:
         id: update
         working-directory: home-manager
         run: |
-          nix run github:Mic92/nix-update/v1.17.0 -- --flake ${{ matrix.package }}
+          nix run "github:Mic92/nix-update/${NIX_UPDATE_VERSION}" -- --flake ${{ matrix.package }}
           echo "version=$(nix eval --raw .#${{ matrix.package }}.version)" >> "$GITHUB_OUTPUT"
       - uses: peter-evans/create-pull-request@v8
         with:
