@@ -23,6 +23,7 @@ jobs:
         id: update
         working-directory: home-manager
         run: |
+          nix flake prefetch .
           nix run nixpkgs#nix-update -- --flake ${{ matrix.package }}
           echo "version=$(nix eval --raw .#${{ matrix.package }}.version)" >> "$GITHUB_OUTPUT"
       - uses: peter-evans/create-pull-request@v8
@@ -30,5 +31,28 @@ jobs:
           branch: nix-update/${{ matrix.package }}
           commit-message: update ${{ matrix.package }} to ${{ steps.update.outputs.version }}
           title: update ${{ matrix.package }} to ${{ steps.update.outputs.version }}
+          body: ""
+          delete-branch: true
+
+  mise:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: DeterminateSystems/nix-installer-action@v23
+      - name: Update mise
+        id: update
+        working-directory: home-manager
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view --repo jdx/mise --json tagName --jq .tagName)
+          sed -i -E "s|github:jdx/mise/v[0-9.]+|github:jdx/mise/${tag}|" flake.nix
+          nix flake update mise
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+      - uses: peter-evans/create-pull-request@v8
+        with:
+          branch: nix-update/mise
+          commit-message: update mise to ${{ steps.update.outputs.tag }}
+          title: update mise to ${{ steps.update.outputs.tag }}
           body: ""
           delete-branch: true
