@@ -8,10 +8,14 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    mise = {
+      url = "github:jdx/mise/v2026.12.2";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
-    { nixpkgs, home-manager, ... }:
+    { nixpkgs, home-manager, mise, ... }:
     let
       mkHome =
         {
@@ -22,6 +26,10 @@
         home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs {
             inherit system;
+            overlays = [
+              mise.overlay
+              (final: prev: { mise = prev.mise.overrideAttrs { doCheck = false; }; })
+            ];
             config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [ "bws" ];
           };
 

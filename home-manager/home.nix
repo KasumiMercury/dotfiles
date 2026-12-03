@@ -60,7 +60,7 @@ in
     tig
     direnv
     jq
-    # mise
+    mise
     zip
     carapace
     yazi
