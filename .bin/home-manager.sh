@@ -107,6 +107,9 @@ fi
 # --impure lets the flake read $USER / $HOME for the per-system configurations.
 # It is harmless for the fixed 'mercury' configuration, so it is always passed.
 SWITCH_CMD="nix run home-manager/master -- switch --flake \"${HM_CONFIG_DIR}#${HM_CONFIG}\" --impure"
+for arg in "$@"; do
+    SWITCH_CMD="$SWITCH_CMD $(printf '%q' "$arg")"
+done
 
 fix_eim_python_envs() {
     local eim_bin idf_json new_python idf_path venv_python venv_home
@@ -153,7 +156,7 @@ echo ""
 read -p "Run 'home-manager switch' now? (y/N): " answer
 answer_lower="$(printf '%s' "${answer:-}" | tr '[:upper:]' '[:lower:]')"
 if [ "$answer_lower" = "y" ]; then
-    nix run home-manager/master -- switch --flake "${HM_CONFIG_DIR}#${HM_CONFIG}" --impure
+    nix run home-manager/master -- switch --flake "${HM_CONFIG_DIR}#${HM_CONFIG}" --impure "$@"
     fix_eim_python_envs
     fix_elan_toolchains
 else
