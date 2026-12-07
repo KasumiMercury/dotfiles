@@ -78,6 +78,12 @@ git も同様に `~/.config/git/local.gitconfig` を include する。
 nix run home-manager/master -- switch --flake "$HOME/.config/home-manager#<config>" --impure
 ```
 
+スクリプトに渡した引数は、そのまま `home-manager switch` の末尾に付く。
+
+```sh
+./.bin/home-manager.sh -b backup
+```
+
 `nix` が PATH に無い場合はインストール手順を表示して終了する。
 
 `sudo` を付けて実行しない。
