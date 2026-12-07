@@ -31,6 +31,7 @@ eval "$(sheldon source)"
 eval "$(zoxide init zsh)"
 
 source <(kache completions zsh)
+source <(gwq completion zsh)
 
 setopt no_beep
 

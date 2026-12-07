@@ -30,6 +30,10 @@ in
     source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/sheldon/plugins.toml";
   };
 
+  xdg.configFile."gwq/config.toml" = {
+    source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/gwq/config.toml";
+  };
+
   # The home.packages option allows you to install Nix packages into your
   # environment.
   home.packages = with pkgs; [
