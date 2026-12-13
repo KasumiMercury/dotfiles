@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # renovate: datasource=github-releases depName=Mic92/nix-update
-      NIX_UPDATE_VERSION: v1.17.0
+      NIX_UPDATE_VERSION: v1.17.1
     strategy:
       fail-fast: false
       matrix:
