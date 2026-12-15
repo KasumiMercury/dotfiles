@@ -44,18 +44,18 @@ pkgs: {
 
   eim = pkgs.rustPlatform.buildRustPackage rec {
     pname = "eim";
-    version = "0.23.2";
+    version = "0.23.4";
 
     src = pkgs.fetchFromGitHub {
       owner = "espressif";
       repo = "idf-im-ui";
       tag = "v${version}";
-      hash = "sha256-/myxtv30eBnFbtHH2VFGI/xcbkGj0ihJe8DX+sjM+Qw=";
+      hash = "sha256-U2JNj8P4TW1YZr7qVUZ/ymVz5c1XsY6pL7jDhK2pfds=";
     };
 
     sourceRoot = "${src.name}/src-tauri";
 
-    cargoHash = "sha256-+nnpygo9k0K0z5uCmGprjNmPfnScZHg0h7YG07knQh4=";
+    cargoHash = "sha256-m0b0P0osorT0ibJAxvH+y3kz2ndc5+IdmKTvCsp/9dE=";
 
     buildNoDefaultFeatures = true;
     buildFeatures = [ "cli" ];
