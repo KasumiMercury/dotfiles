@@ -9,7 +9,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     mise = {
-      url = "github:jdx/mise/v2026.12.4";
+      url = "github:jdx/mise/v2026.12.7";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
