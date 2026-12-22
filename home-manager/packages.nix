@@ -16,32 +16,6 @@ pkgs: {
     nativeCheckInputs = [ pkgs.git ];
   };
 
-  leaf = pkgs.rustPlatform.buildRustPackage rec {
-    pname = "leaf";
-    version = "1.29.4";
-
-    src = pkgs.fetchFromGitHub {
-      owner = "RivoLink";
-      repo = "leaf";
-      tag = version;
-      hash = "sha256-u9QtowcbomXkMC0+Pem6RIh/xTrz7KhHK6Yi7tTkpH4=";
-    };
-
-    cargoHash = "sha256-DhbpkVMH0hx93M+CYQG41oD3XeiBsNGLxKsPXAmveT0=";
-
-    checkFlags = [ "--skip=tests::render_preview::preview_mode_only_before_shows_content" ];
-
-    nativeBuildInputs = [
-      pkgs.installShellFiles
-      pkgs.pkg-config
-    ];
-    buildInputs = [ pkgs.oniguruma ];
-
-    postInstall = ''
-      installShellCompletion completions/leaf.{bash,fish,zsh}
-    '';
-  };
-
   eim = pkgs.rustPlatform.buildRustPackage rec {
     pname = "eim";
     version = "0.23.4";

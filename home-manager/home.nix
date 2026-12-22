@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 
 let
-  inherit (import ./packages.nix pkgs) gwq leaf eim;
+  inherit (import ./packages.nix pkgs) gwq eim;
 in
 
 {
@@ -56,7 +56,7 @@ in
     gh
     ghq
     gwq
-    leaf
+    leaf-markdown-viewer
     eim
     fzf
     go-task
