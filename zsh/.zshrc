@@ -22,6 +22,7 @@ export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.nix-profile/bin:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"
 
+export MISE_ACTIVATE_SHIMS=false
 eval "$(mise activate zsh)"
 eval "$(direnv hook zsh)"
 eval "$(devenv hook zsh)"
