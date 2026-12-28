@@ -1,16 +1,16 @@
 pkgs: {
   gwq = pkgs.buildGoModule rec {
     pname = "gwq";
-    version = "0.1.2";
+    version = "0.2.2";
 
     src = pkgs.fetchFromGitHub {
       owner = "d-kuro";
       repo = "gwq";
       tag = "v${version}";
-      hash = "sha256-X1qkQUEhBqhMvdStN2YMj7nmqHWpO//y6afrBdAmVUI=";
+      hash = "sha256-kajCqyIBcAjE7H0w9wAfN0iBZwReI+v5RmCBzxYn06A=";
     };
 
-    vendorHash = "sha256-4K01Xf1EXl/NVX1loQ76l1bW8QglBAQdvlZSo7J4NPI=";
+    vendorHash = "sha256-m4mS8bJ0QH0efEncd1Nzqtm5+1k/84ZQogJkaqU+b4A=";
 
     preCheck = "export HOME=$TMPDIR";
     nativeCheckInputs = [ pkgs.git ];
